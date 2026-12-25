@@ -1,84 +1,119 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Happy Birthday Sania Muhtarma ❤️ VIP Gift By Farhan Ali</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<title>For Sania Muhtarma ❤️ By Farhan Ali</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
-body{background:#0f001a;color:#fff;overflow-x:hidden;text-align:center}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;background:radial-gradient(circle at top,#ff2e63,#4a004e 55%,#0f001a)}
-.script{font-family:'Great Vibes',cursive;font-size:58px;color:#ffd1dc;text-shadow:0 0 25px #ff2e63;line-height:1.1}
-.mainPhoto{width:210px;height:210px;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 0 45px #ff2e63;margin:20px}
-.btn{background:linear-gradient(45deg,#ff2e63,#ff7eb3);color:#fff;border:0;padding:15px 28px;border-radius:50px;font-size:17px;font-weight:700;margin:8px;cursor:pointer;box-shadow:0 10px 25px rgba(255,46,99,.5)}
-.section{padding:45px 18px;max-width:900px;margin:auto}
-.card{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:28px;margin:20px 0;box-shadow:0 15px 40px rgba(0,0,0,.4)}
-h2{font-family:'Great Vibes',cursive;font-size:45px;color:#ff8fab}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.gallery img{width:100%;height:220px;object-fit:cover;border-radius:20px;border:3px solid #ff8fab;transition:.3s}
-.gallery img:hover{transform:scale(1.05) rotate(-1deg)}
-.letter{background:#fff;color:#ff2e63;padding:18px;border-radius:18px;margin:12px 0;font-weight:800;cursor:pointer}
-.cake{font-size:130px;cursor:pointer;animation:float 2s infinite}
-@keyframes float{50%{transform:translateY(-12px)}}
-.heart{position:fixed;top:-30px;animation:fall linear forwards;z-index:99;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:center;justify-content:center;padding:20px}
-.modalBox{background:#fff;color:#333;max-width:500px;padding:30px;border-radius:25px}
+body{background:linear-gradient(160deg,#2b0033,#ff2e63,#ff9a9e);color:#fff;min-height:100vh;overflow:hidden;text-align:center}
+.screen{display:none;min-height:100vh;padding:28px 20px;flex-direction:column;justify-content:center;align-items:center;animation:fade 1s}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.script{font-family:'Great Vibes',cursive;font-size:56px;line-height:1.1;color:#fff;text-shadow:0 0 25px #ff2e63}
+.card{background:rgba(255,255,255,.16);backdrop-filter:blur(14px);border:2px solid rgba(255,255,255,.4);border-radius:30px;padding:26px;max-width:520px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.btn{background:#fff;color:#ff2e63;border:0;padding:15px 30px;border-radius:50px;font-size:18px;font-weight:900;margin:10px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+.btn:active{transform:scale(.95)}
+input{font-size:32px;text-align:center;letter-spacing:12px;width:220px;padding:14px;border-radius:20px;border:0;outline:0;color:#ff2e63;font-weight:900}
+.photo{width:260px;height:330px;object-fit:cover;border-radius:28px;border:5px solid #fff;box-shadow:0 0 40px #fff;animation:zoom 4s infinite alternate}
+@keyframes zoom{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.06) rotate(2deg)}}
+.dob{background:linear-gradient(45deg,gold,#fff3a3,gold);color:#7a004d;padding:14px 24px;border-radius:50px;font-weight:900;font-size:22px;margin:16px;box-shadow:0 0 30px gold}
+.bigHeart{font-size:170px;position:relative;animation:beat 1s infinite;filter:drop-shadow(0 0 30px #ff2e63)}
+@keyframes beat{50%{transform:scale(1.15)}}
+.heartName{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:42px;color:#fff;text-shadow:0 2px 10px #000;padding-top:18px}
+.cake{font-size:135px;cursor:pointer;animation:float 2s infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.fall{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+.progress{position:fixed;top:14px;left:20px;right:20px;height:8px;background:rgba(255,255,255,.3);border-radius:20px;z-index:50}
+.bar{height:100%;width:0;background:#fff;border-radius:20px;transition:1s}
 </style></head>
 <body>
+<div class="progress"><div class="bar" id="bar"></div></div>
 
-<div class="hero">
-<p>✨ A VIP SURPRISE FOR MY QUEEN ✨</p>
-<div class="script">Happy Birthday<br>Sania Muhtarma</div>
-<!-- YAHAN SANIA KI SAB SE PYARI PHOTO LAGAO -->
-<img class="mainPhoto" src="photo1.jpg" onerror="this.src='https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600'">
-<p>Meri Jaan, aaj ka din sirf tumhara hai ❤️</p>
-<button class="btn" onclick="startSurprise()">🎁 Sania, Surprise Kholo</button>
-<button class="btn" onclick="playVoice()">🔊 Farhan Ki Voice Suno</button>
-</div>
+<!-- 1 PASSWORD -->
+<div class="screen active" id="s1"><div class="card">
+<div style="font-size:70px">🔐❤️</div><div class="script">Sirf Sania Ke Liye</div>
+<p>Password likho meri jaan<br><small>Hint: Farhan ke dil ka code</small></p><br>
+<input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><br>
+<button class="btn" onclick="checkPass()">Kholo 🎁</button>
+<p id="err"></p></div></div>
 
-<div class="section">
-<div class="card"><h2>Meri Jaan Ke Naam</h2>
-<p>Sania, tum meri duaon ka jawab ho. Tumhari muskurahat meri duniya hai, tumhari khushi meri zindagi hai. Allah kare tum hamesha hasti raho aur hamesha meri raho.</p>
-<p><b>I LOVE YOU SO MUCH SANIA ❤️</b></p></div>
+<!-- 2 WELCOME -->
+<div class="screen" id="s2">
+<p>✨ VIP SURPRISE ✨</p><div class="script">Happy Birthday<br>Sania Muhtarma</div>
+<div class="dob">👑 18 October 👑<br><small>Meri Queen Ka Din</small></div>
+<p>Farhan Ali ki taraf se, sirf tumhare liye ❤️</p>
+<button class="btn" onclick="next(3);playSong()">Shuru Karo Sania 💕</button></div>
 
-<div class="card"><h2>Sania Ki Khubsoorat Photos 📸</h2><div class="gallery">
-<img src="photo1.jpg"><img src="photo2.jpg"><img src="photo3.jpg">
-<img src="photo4.jpg"><img src="photo5.jpg"><img src="photo6.jpg">
-</div><p style="margin-top:10px">Photo par click karo, bara ho jayega</p></div>
+<!-- 3 PHOTOS AUTO -->
+<div class="screen" id="s3">
+<div class="script" id="photoText">Meri Jaan ❤️</div><br>
+<img class="photo" id="photo" src="photo1.jpg">
+<p style="margin-top:16px" id="photoCount">Photo 1 / 3</p></div>
 
-<div class="card"><h2>100 Wajahen Tumse Pyaar Ki</h2>
-<p id="reason">Button dabao Sania ❤️</p>
-<button class="btn" onclick="newReason()">Ek Aur Wajah Batao 💕</button></div>
+<!-- 4 VOICE -->
+<div class="screen" id="s4"><div class="card">
+<div style="font-size:75px">🎙️❤️</div><div class="script">Farhan Ki Awaz</div>
+<p>Sania, ye me khud bol raha hoon, sirf tumhare liye...</p>
+<button class="btn" onclick="playVoice()">▶️ Meri Voice Suno</button>
+<button class="btn" onclick="next(5)">Agay Chalo 💕</button>
+</div></div>
 
-<div class="card"><h2>Secret Letters 💌</h2>
-<div class="letter" onclick="openLetter('Sania, tum meri pehli aur aakhri mohabbat ho. Tumhare bina Farhan kuch bhi nahi.')">💌 Letter 1 - Meri Mohabbat</div>
-<div class="letter" onclick="openLetter('Tum naraz bhi hoti ho to duniya ki sab se pyari lagti ho. Tumhara gussa bhi mujhe pyaar lagta hai.')">💌 Letter 2 - Jab Tum Naraz Hoti Ho</div>
-<div class="letter" onclick="openLetter('Wada hai Sania, duniya idhar ki udhar ho jaye, Farhan hamesha tumhare sath khara rahega.')">💌 Letter 3 - Farhan Ka Wada</div>
-</div>
+<!-- 5 SONG -->
+<div class="screen" id="s5"><div class="card">
+<div style="font-size:75px">🎵🌸</div><div class="script">Tumhara Song</div>
+<p>Ye gana suno, har lafz tumhare liye hai Sania</p>
+<button class="btn" onclick="playSong()">▶️ Song Chalao</button>
+<button class="btn" onclick="next(6)">Agay Chalo 💕</button>
+</div></div>
 
-<div class="card"><h2>Sania, Cake Kaato 🎂</h2>
-<div class="cake" onclick="cutCake()">🎂</div>
+<!-- 6 HEART -->
+<div class="screen" id="s6">
+<div class="bigHeart">❤️<div class="heartName">Sania</div></div>
+<div class="script">Tum Mere Dil Me Ho</div>
+<p>Farhan ke dil par sirf ek naam hai... <b>SANIA</b></p>
+<button class="btn" onclick="next(7)">Cake Kaato 🎂</button></div>
+
+<!-- 7 CAKE -->
+<div class="screen" id="s7">
+<div class="script">Sania, Cake Kaato</div>
+<div class="cake" id="cake" onclick="cutCake()">🎂</div>
 <p id="cakeMsg">Cake par click karo meri jaan</p></div>
 
-<div class="card"><div class="script">I Love You Sania</div>
-<p>Happy Birthday My Queen 👑</p><p><b>- Tumhara Apna, Farhan Ali ❤️ -</b></p></div>
-</div>
+<!-- 8 FINAL -->
+<div class="screen" id="s8">
+<div class="script">I Love You<br>Sania Muhtarma</div>
+<div class="dob">18 October ❤️ Happy Birthday</div>
+<p>Tum meri dua ho, meri duniya ho, meri jaan ho.</p>
+<p><b>- Hamesha Tumhara, Farhan Ali ❤️ -</b></p>
+<button class="btn" onclick="celebrate()">Phir Se Phool Barsao 🌸</button></div>
 
-<div class="modal" id="modal" onclick="this.style.display='none'">
-<div class="modalBox"><h2>💌 Farhan Ka Khat</h2><p id="letterText"></p><br><button class="btn">Band Karo ❤️</button></div></div>
+<audio id="voice" src="voice.mp3"></audio>
+<audio id="song" src="song.mp3"></audio>
 
-<audio id="music" loop src="music.mp3"></audio>
 <script>
-const reasons=["Tumhari muskurahat ❤️","Tumhari awaz meri sukoon hai","Tum naraz bhi pyari lagti ho","Tum meri dua ho","Tum meri duniya ho Sania","Tumhare bina dil nahi lagta"];
-let ri=0;
-function newReason(){document.getElementById('reason').innerText=reasons[ri++%reasons.length];burst();}
-function burst(){confetti({particleCount:160,spread:100,origin:{y:.6},colors:['#ff2e63','#fff','#ffd1dc']});}
-function hearts(){for(let i=0;i<35;i++){let h=document.createElement('div');h.className='heart';h.innerText='❤️';h.style.left=Math.random()*100+'vw';h.style.fontSize=(18+Math.random()*25)+'px';h.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6000);}}
-function playVoice(){let m=new SpeechSynthesisUtterance("Happy Birthday Sania Muhtarma. I love you so much meri jaan. Tum meri zindagi ho. From your Farhan Ali.");m.lang='en-IN';m.rate=.85;speechSynthesis.speak(m);}
-function startSurprise(){burst();hearts();playVoice();document.getElementById('music').play().catch(()=>{});window.scrollTo({top:innerHeight,behavior:'smooth'});}
-function openLetter(t){document.getElementById('letterText').innerText=t;document.getElementById('modal').style.display='flex';hearts();}
-function cutCake(){document.querySelector('.cake').innerText='🍰';document.getElementById('cakeMsg').innerText='Happy Birthday Sania! Cake Cut Ho Gaya 🎉';burst();hearts();playVoice();}
-document.querySelectorAll('.gallery img').forEach(img=>img.onclick=()=>{img.style.transform='scale(1.6)';setTimeout(()=>img.style.transform='',1800);});
-setInterval(hearts,7000);
+let photos=["photo1.jpg","photo2.jpg","photo3.jpg"];
+let texts=["Meri Jaan ❤️","Meri Queen 👑","Meri Duniya 🌍"];
+function show(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');document.getElementById('bar').style.width=(n/8*100)+'%';rain();}
+function next(n){show(n);if(n==3)autoPhotos();}
+function checkPass(){
+ if(document.getElementById('pass').value==="1472"){celebrate();next(2);}
+ else{document.getElementById('err').innerText="Galat password jaan, phir try karo ❤️";}
+}
+function autoPhotos(){let i=0;let t=setInterval(()=>{i++;
+ if(i>=3){clearInterval(t);setTimeout(()=>next(4),1200);return;}
+ document.getElementById('photo').src=photos[i];
+ document.getElementById('photoText').innerText=texts[i];
+ document.getElementById('photoCount').innerText="Photo "+(i+1)+" / 3";rain();
+},3500);}
+function playVoice(){document.getElementById('song').pause();let v=document.getElementById('voice');v.play();v.onended=()=>next(5);}
+function playSong(){let s=document.getElementById('song');s.play().catch(()=>{});}
+function cutCake(){document.getElementById('cake').innerText="🍰";document.getElementById('cakeMsg').innerText="Happy Birthday Sania 🎉";celebrate();setTimeout(()=>next(8),2500);}
+function rain(){let icons=["🌸","🌹","❤️","💕","✨","🎈"];
+ for(let i=0;i<28;i++){let d=document.createElement('div');d.className='fall';d.innerText=icons[Math.floor(Math.random()*icons.length)];
+ d.style.left=Math.random()*100+'vw';d.style.fontSize=(18+Math.random()*28)+'px';d.style.animationDuration=(2.5+Math.random()*3)+'s';
+ document.body.appendChild(d);setTimeout(()=>d.remove(),6000);}}
+function celebrate(){rain();confetti({particleCount:220,spread:110,origin:{y:.6},colors:['#ff2e63','#ffffff','#ffd1dc','gold']});}
+setInterval(rain,4500);
 </script></body></html>
