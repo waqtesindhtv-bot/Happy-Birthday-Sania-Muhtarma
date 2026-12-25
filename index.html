@@ -31,7 +31,6 @@ input{font-size:32px;text-align:center;letter-spacing:12px;width:220px;padding:1
 <body>
 <div class="progress"><div class="bar" id="bar"></div></div>
 
-<!-- 1 PASSWORD -->
 <div class="screen active" id="s1"><div class="card">
 <div style="font-size:70px">🔐❤️</div><div class="script">Sirf Sania Ke Liye</div>
 <p>Password likho meri jaan<br><small>Hint: Farhan ke dil ka code</small></p><br>
@@ -39,20 +38,17 @@ input{font-size:32px;text-align:center;letter-spacing:12px;width:220px;padding:1
 <button class="btn" onclick="checkPass()">Kholo 🎁</button>
 <p id="err"></p></div></div>
 
-<!-- 2 WELCOME -->
 <div class="screen" id="s2">
 <p>✨ VIP SURPRISE ✨</p><div class="script">Happy Birthday<br>Sania Muhtarma</div>
 <div class="dob">👑 18 October 👑<br><small>Meri Queen Ka Din</small></div>
 <p>Farhan Ali ki taraf se, sirf tumhare liye ❤️</p>
-<button class="btn" onclick="next(3);playSong()">Shuru Karo Sania 💕</button></div>
+<button class="btn" onclick="next(3)">Shuru Karo Sania 💕</button></div>
 
-<!-- 3 PHOTOS AUTO -->
 <div class="screen" id="s3">
 <div class="script" id="photoText">Meri Jaan ❤️</div><br>
 <img class="photo" id="photo" src="photo1.jpg">
 <p style="margin-top:16px" id="photoCount">Photo 1 / 3</p></div>
 
-<!-- 4 VOICE -->
 <div class="screen" id="s4"><div class="card">
 <div style="font-size:75px">🎙️❤️</div><div class="script">Farhan Ki Awaz</div>
 <p>Sania, ye me khud bol raha hoon, sirf tumhare liye...</p>
@@ -60,28 +56,24 @@ input{font-size:32px;text-align:center;letter-spacing:12px;width:220px;padding:1
 <button class="btn" onclick="next(5)">Agay Chalo 💕</button>
 </div></div>
 
-<!-- 5 SONG -->
 <div class="screen" id="s5"><div class="card">
 <div style="font-size:75px">🎵🌸</div><div class="script">Tumhara Song</div>
-<p>Ye gana suno, har lafz tumhare liye hai Sania</p>
+<p>Ye tumhara pasandeeda gana hai Sania</p>
 <button class="btn" onclick="playSong()">▶️ Song Chalao</button>
-<button class="btn" onclick="next(6)">Agay Chalo 💕</button>
+<button class="btn" onclick="stopSongAndNext()">Agay Chalo 💕</button>
 </div></div>
 
-<!-- 6 HEART -->
 <div class="screen" id="s6">
 <div class="bigHeart">❤️<div class="heartName">Sania</div></div>
 <div class="script">Tum Mere Dil Me Ho</div>
 <p>Farhan ke dil par sirf ek naam hai... <b>SANIA</b></p>
 <button class="btn" onclick="next(7)">Cake Kaato 🎂</button></div>
 
-<!-- 7 CAKE -->
 <div class="screen" id="s7">
 <div class="script">Sania, Cake Kaato</div>
 <div class="cake" id="cake" onclick="cutCake()">🎂</div>
 <p id="cakeMsg">Cake par click karo meri jaan</p></div>
 
-<!-- 8 FINAL -->
 <div class="screen" id="s8">
 <div class="script">I Love You<br>Sania Muhtarma</div>
 <div class="dob">18 October ❤️ Happy Birthday</div>
@@ -89,16 +81,22 @@ input{font-size:32px;text-align:center;letter-spacing:12px;width:220px;padding:1
 <p><b>- Hamesha Tumhara, Farhan Ali ❤️ -</b></p>
 <button class="btn" onclick="celebrate()">Phir Se Phool Barsao 🌸</button></div>
 
+<audio id="bgm" src="birthday.mp3" loop></audio>
 <audio id="voice" src="voice.mp3"></audio>
 <audio id="song" src="song.mp3"></audio>
 
 <script>
 let photos=["photo1.jpg","photo2.jpg","photo3.jpg"];
 let texts=["Meri Jaan ❤️","Meri Queen 👑","Meri Duniya 🌍"];
+const bgm=document.getElementById('bgm');
+const voice=document.getElementById('voice');
+const song=document.getElementById('song');
+
+function startBGM(){bgm.volume=0.55;bgm.play().catch(()=>{});}
 function show(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');document.getElementById('bar').style.width=(n/8*100)+'%';rain();}
 function next(n){show(n);if(n==3)autoPhotos();}
 function checkPass(){
- if(document.getElementById('pass').value==="1472"){celebrate();next(2);}
+ if(document.getElementById('pass').value==="1472"){celebrate();next(2);startBGM();}
  else{document.getElementById('err').innerText="Galat password jaan, phir try karo ❤️";}
 }
 function autoPhotos(){let i=0;let t=setInterval(()=>{i++;
@@ -107,8 +105,17 @@ function autoPhotos(){let i=0;let t=setInterval(()=>{i++;
  document.getElementById('photoText').innerText=texts[i];
  document.getElementById('photoCount').innerText="Photo "+(i+1)+" / 3";rain();
 },3500);}
-function playVoice(){document.getElementById('song').pause();let v=document.getElementById('voice');v.play();v.onended=()=>next(5);}
-function playSong(){let s=document.getElementById('song');s.play().catch(()=>{});}
+function playVoice(){
+ bgm.pause(); song.pause();
+ voice.currentTime=0; voice.play();
+ voice.onended=()=>{startBGM();next(5);};
+}
+function playSong(){
+ bgm.pause(); voice.pause();
+ song.currentTime=0; song.play();
+ song.onended=()=>{startBGM();};
+}
+function stopSongAndNext(){song.pause();startBGM();next(6);}
 function cutCake(){document.getElementById('cake').innerText="🍰";document.getElementById('cakeMsg').innerText="Happy Birthday Sania 🎉";celebrate();setTimeout(()=>next(8),2500);}
 function rain(){let icons=["🌸","🌹","❤️","💕","✨","🎈"];
  for(let i=0;i<28;i++){let d=document.createElement('div');d.className='fall';d.innerText=icons[Math.floor(Math.random()*icons.length)];
